@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yuneiris Reyes · Estilista · Citas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f2f0f6;--card:#fff;--ink:#241b2f;--mut:#6f6580;--acc:#5b3a8c;--acc-ink:#fff;--soft:#e7e0f2;--line:#ddd6e8;--free:#1f7a6d;--freebg:#d8f0eb;--busy:#8d849c;--busybg:#ece9f1;--hair:#3b2352;--bad:#b3261e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#181320;--card:#241d30;--ink:#f1ecf8;--mut:#a89bbd;--acc:#b79af0;--acc-ink:#1a1226;--soft:#352b47;--line:#3a3150;--free:#6fd1c2;--freebg:#1d3b38;--busy:#8f84a3;--busybg:#2b2338;--hair:#7a58a8;--bad:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "DM Sans",system-ui,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{font:700 28px/1.1 Fraunces,Georgia,serif;margin:0}
+.sub{color:var(--mut);margin:2px 0 0}
+button,a.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;text-decoration:none;display:inline-block}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+.hero{display:flex;align-items:flex-end;gap:10px;margin:8px 0 16px}
+.hero svg{width:104px;flex:none}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px;flex:1;margin-bottom:18px}
+.blink{transform-origin:center;transform-box:fill-box;animation:bl 5s infinite}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+.grow{flex:1;min-width:130px}
+.tab.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.day{flex:none;width:64px;padding:8px 0;text-align:center;border-radius:12px;font-size:13px;line-height:1.2}
+.day b{display:block;font-size:20px}
+.day i{display:block;font-style:normal;font-size:11px;margin-top:2px;color:var(--free);font-weight:700}
+.day.none i{color:var(--busy);font-weight:400}
+.day.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.day.sel i{color:var(--acc-ink)}
+h2{font:600 20px Fraunces,Georgia,serif;margin:6px 0 10px;text-transform:capitalize}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.slot{padding:12px 8px;border-radius:12px;text-align:center;font-weight:500}
+.slot small{display:block;font-size:12px;font-weight:400}
+.slot.free{background:var(--freebg);color:var(--free);border-color:var(--free)}
+.slot.busy{background:var(--busybg);color:var(--busy);cursor:default}
+.slot.sel{outline:3px solid var(--acc)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mut);margin:12px 0}
+.cta,.req{margin-top:14px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.form{display:grid;gap:10px;margin:10px 0}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.note{color:var(--mut);font-size:13px;margin-top:16px}
+.err{color:var(--bad);font-size:14px;min-height:18px}
+.ok{color:var(--free);font-weight:700}
+.req.p{border-left:5px solid var(--acc)}
+.req h3{margin:0;font-size:17px}
+.req p{margin:3px 0;color:var(--mut);font-size:14px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.acts button,.acts a{font-size:13px;padding:5px 10px}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft)}
+.link{background:none;border:none;color:var(--mut);text-decoration:underline;padding:0;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app"><p>Cargando…</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL="https://vjdnnidodnnfcvcuyncw.supabase.co";
+const SUPABASE_KEY="sb_publishable_X0UM24PKC2gwLAWoePGcdw__ZHfOrns";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=s=>document.querySelector(s);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fromIso=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hh=h=>String(h).padStart(2,"0")+":00";
+const today=new Date();today.setHours(0,0,0,0);
+const days=Array.from({length:21},(_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const longDay=k=>fromIso(k).toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});
+const isPast=(k,h)=>{const n=new Date();return k<iso(today)||(k===iso(n)&&h<=n.getHours())};
+const first=()=>cfg.nombre.split(" ")[0];
+let cfg={nombre:"Yuneiris Reyes",whatsapp:"",hora_inicio:9,hora_fin:18},free={},reqs=[];
+let sel=iso(today),pick=null,owner=false,view="agenda",msg="",sent=null,busy=false;
+const F={n:"",a:"",o:""};
+
+const MASCOT='<svg viewBox="0 0 120 135" role="img" aria-label="Yuni, la asistente virtual"><circle cx="60" cy="14" r="14" fill="var(--hair)"/><ellipse cx="60" cy="54" rx="40" ry="42" fill="var(--hair)"/><ellipse cx="60" cy="132" rx="40" ry="28" fill="var(--acc)"/><circle cx="60" cy="62" r="30" fill="#f2c9a8"/><path d="M28 56Q60 8 92 56Q60 34 28 56Z" fill="var(--hair)"/><ellipse class="blink" cx="49" cy="62" rx="3.2" ry="4" fill="#241b2f"/><ellipse class="blink" cx="71" cy="62" rx="3.2" ry="4" fill="#241b2f"/><circle cx="42" cy="73" r="5" fill="#f19a9a" opacity=".6"/><circle cx="78" cy="73" r="5" fill="#f19a9a" opacity=".6"/><path d="M51 75Q60 85 69 75" stroke="#a5453f" stroke-width="3" fill="none" stroke-linecap="round"/><g stroke="#f4c542" stroke-width="3" stroke-linecap="round"><path d="M96 96L108 78M108 96L96 78"/></g><circle cx="94" cy="100" r="4" fill="none" stroke="#f4c542" stroke-width="2.5"/><circle cx="110" cy="100" r="4" fill="none" stroke="#f4c542" stroke-width="2.5"/></svg>';
+
+async function load(){
+  const [c,d]=await Promise.all([
+    sb.from("config").select("*").eq("id",1).single(),
+    sb.from("disponibilidad").select("fecha,hora").gte("fecha",iso(days[0])).lte("fecha",iso(days[20]))
+  ]);
+  if(c.data)cfg=c.data;
+  free={};(d.data||[]).forEach(r=>{(free[r.fecha]=free[r.fecha]||[]).push(r.hora)});
+  if(d.error)msg="No se pudo cargar la agenda. Revisa tu conexión.";
+  if(owner)await loadReqs();
+}
+async function loadReqs(){
+  const r=await sb.from("solicitudes").select("*").order("creado",{ascending:false});
+  reqs=r.data||[];
+}
+const freeOf=k=>(free[k]||[]).slice().sort((a,b)=>a-b);
+
+function say(){
+  if(owner&&view==="agenda")return "Toca una hora para ponerla <b>libre</b> u <b>ocupada</b>. Se guarda al instante.";
+  if(owner)return "Hola, "+esc(first())+". Aquí manejas todo lo de tu agenda.";
+  if(sent)return "¡Listo! Tu solicitud ya le llegó a "+esc(first())+". Ella te confirma la hora.";
+  if(pick!=null)return "¡Buena elección! Déjale tus datos a "+esc(first())+" para pedir la hora.";
+  const n=freeOf(sel).filter(h=>!isPast(sel,h)).length;
+  if(!Object.keys(free).length)return "¡Hola! Soy <b>Yuni</b>, la asistente de "+esc(cfg.nombre)+". Todavía no ha publicado horas libres. ¡Vuelve pronto!";
+  if(n)return "¡Hola! Soy <b>Yuni</b>, la asistente de "+esc(cfg.nombre)+". Para el "+longDay(sel)+" hay <b>"+n+(n===1?" hora libre":" horas libres")+"</b>. Toca una para pedirla.";
+  return "¡Hola! Soy <b>Yuni</b>, la asistente de "+esc(cfg.nombre)+". Ese día está ocupada. Mira los días con horas libres.";
+}
+
+function waLink(text){
+  const ph=String(cfg.whatsapp).replace(/\D/g,"");if(!ph)return"";
+  return "https://wa.me/"+(ph.length===10?"57"+ph:ph)+"?text="+encodeURIComponent(text);
+}
+
+function render(){
+  let h='<h1>'+esc(cfg.nombre)+'</h1><p class="sub">Estilista · Agenda de citas</p>';
+  h+='<div class="hero">'+MASCOT+'<div class="bubble" aria-live="polite">'+say()+'</div></div>';
+  if(owner){
+    const np=reqs.filter(r=>r.estado==="pendiente").length;
+    h+='<div class="bar"><button class="tab'+(view==="agenda"?" on":"")+'" data-v="agenda">Horas libres</button><button class="tab'+(view==="reqs"?" on":"")+'" data-v="reqs">Solicitudes'+(np?" ("+np+")":"")+'</button><button class="tab'+(view==="cfg"?" on":"")+'" data-v="cfg">Ajustes</button><span class="grow"></span><button data-a="out">Salir</button></div>';
+  }
+  if(view==="login")h+=loginHtml();
+  else if(owner&&view==="reqs")h+=reqsHtml();
+  else if(owner&&view==="cfg")h+=cfgHtml();
+  else h+=agendaHtml();
+  if(msg)h+='<p class="err" role="alert">'+esc(msg)+'</p>';
+  if(!owner&&view!=="login")h+='<p class="note">Solo se ve si ella está libre u ocupada. La cita queda confirmada cuando Yuneiris te responde. <button class="link" data-v="login">Soy Yuneiris</button></p>';
+  $("#app").innerHTML=h;
+}
+
+function agendaHtml(){
+  let h='<div class="strip">'+days.map(d=>{const k=iso(d),n=freeOf(k).filter(x=>!isPast(k,x)).length;
+    return '<button class="day'+(k===sel?" sel":"")+(n?"":" none")+'" data-d="'+k+'">'+d.toLocaleDateString("es-CO",{weekday:"short"}).replace(".","")+'<b>'+d.getDate()+'</b><i>'+(n?n+" libres":"ocupada")+'</i></button>'}).join("")+'</div>';
+  h+='<h2>'+longDay(sel)+'</h2><div class="slots">';
+  for(let t=cfg.hora_inicio;t<cfg.hora_fin;t++){
+    const f=freeOf(sel).includes(t),past=isPast(sel,t);
+    if(owner)h+='<button class="slot '+(f?"free":"busy")+'" data-h="'+t+'"'+(past||busy?" disabled":"")+'>'+hh(t)+'<small>'+(f?"Libre":"Ocupada")+'</small></button>';
+    else if(f&&!past)h+='<button class="slot free'+(pick===t?" sel":"")+'" data-p="'+t+'">'+hh(t)+'<small>Libre</small></button>';
+    else h+='<div class="slot busy">'+hh(t)+'<small>Ocupada</small></div>';
+  }
+  h+='</div><div class="legend"><span>🟢 Libre</span><span>⚪ Ocupada</span></div>';
+  if(owner)h+='<button data-a="all"'+(busy?" disabled":"")+'>Marcar todo el día libre</button> <button data-a="none"'+(busy?" disabled":"")+'>Marcar todo el día ocupado</button>';
+  if(!owner&&sent){
+    const w=waLink("Hola "+first()+", acabo de enviar una solicitud para el "+longDay(sent.fecha)+" a las "+hh(sent.hora)+". Soy "+sent.nombre+".");
+    h+='<div class="cta"><p class="ok">Solicitud enviada ✓</p><p>'+esc(longDay(sent.fecha))+' · '+hh(sent.hora)+'</p>'+(w?'<a class="btn" target="_blank" rel="noopener" href="'+w+'">Avisarle también por WhatsApp</a>':"")+'</div>';
+  }else if(!owner&&pick!=null){
+    h+='<div class="cta"><b>'+longDay(sel)+' · '+hh(pick)+'</b><div class="form"><label>Tu nombre<input id="cn" autocomplete="name" maxlength="100" value="'+esc(F.n)+'"></label><label>Tu dirección<input id="ca" autocomplete="street-address" maxlength="200" value="'+esc(F.a)+'"></label><label>Observación<textarea id="co" rows="3" maxlength="500" placeholder="Tu WhatsApp y lo que quieras decirle a la estilista…">'+esc(F.o)+'</textarea></label></div><button class="primary" data-a="send"'+(busy?" disabled":"")+'>'+(busy?"Enviando…":"Enviar solicitud")+'</button></div>';
+  }
+  return h;
+}
+
+function loginHtml(){
+  return '<div class="cta"><b>Entrar como Yuneiris</b><div class="form"><label>Correo<input id="le" type="email" autocomplete="username"></label><label>Contraseña<input id="lp" type="password" autocomplete="current-password"></label></div><button class="primary" data-a="in"'+(busy?" disabled":"")+'>Entrar</button> <button data-v="agenda">Volver</button></div>';
+}
+function reqsHtml(){
+  if(!reqs.length)return '<div class="cta">Aún no hay solicitudes. Cuando una clienta pida una hora, aparece aquí.</div><p><button data-a="ref">Actualizar</button></p>';
+  const order={pendiente:0,aceptada:1,atendida:2,rechazada:3};
+  const L=reqs.slice().sort((a,b)=>order[a.estado]-order[b.estado]||(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+  return '<p><button data-a="ref">Actualizar</button></p>'+L.map(r=>'<div class="req'+(r.estado==="pendiente"?" p":"")+'"><h3>'+esc(r.nombre)+' <span class="tag">'+esc(r.estado)+'</span></h3><p><b>'+esc(longDay(r.fecha))+' · '+hh(r.hora)+'</b></p><p>📍 '+esc(r.direccion)+'</p>'+(r.observacion?'<p>💬 '+esc(r.observacion)+'</p>':'')+'<div class="acts">'+
+    (r.estado==="pendiente"?'<button class="primary" data-s="aceptada" data-id="'+r.id+'">Aceptar</button><button data-s="rechazada" data-id="'+r.id+'">Rechazar</button>':"")+
+    (r.estado==="aceptada"?'<button data-s="atendida" data-id="'+r.id+'">Marcar atendida</button>':"")+
+    '<button data-s="del" data-id="'+r.id+'">Eliminar</button></div></div>').join("");
+}
+function cfgHtml(){
+  const o=(a,b,c)=>{let s="";for(let i=a;i<=b;i++)s+='<option value="'+i+'"'+(i===c?" selected":"")+'>'+hh(i)+'</option>';return s};
+  return '<div class="cta"><b>Mis ajustes</b><div class="form"><label>Empiezo a las<select id="ci">'+o(5,16,cfg.hora_inicio)+'</select></label><label>Termino a las<select id="cf">'+o(10,23,cfg.hora_fin)+'</select></label><label>Mi WhatsApp<input id="cw" inputmode="tel" placeholder="3001234567" value="'+esc(cfg.whatsapp)+'"></label></div><button class="primary" data-a="savecfg"'+(busy?" disabled":"")+'>Guardar ajustes</button></div>';
+}
+
+async function toggle(t){
+  const f=freeOf(sel).includes(t);busy=true;msg="";render();
+  const r=f?await sb.from("disponibilidad").delete().eq("fecha",sel).eq("hora",t):await sb.from("disponibilidad").insert({fecha:sel,hora:t});
+  busy=false;if(r.error)msg="No se pudo guardar. Intenta otra vez.";
+  await load();render();
+}
+async function setDay(all){
+  busy=true;msg="";render();
+  let e=(await sb.from("disponibilidad").delete().eq("fecha",sel)).error;
+  if(!e&&all){const rows=[];for(let t=cfg.hora_inicio;t<cfg.hora_fin;t++)if(!isPast(sel,t))rows.push({fecha:sel,hora:t});if(rows.length)e=(await sb.from("disponibilidad").insert(rows)).error}
+  busy=false;if(e)msg="No se pudo guardar. Intenta otra vez.";
+  await load();render();
+}
+async function send(){
+  if(!F.n.trim()||!F.a.trim()){msg="Escribe tu nombre y tu dirección.";render();return}
+  busy=true;msg="";render();
+  const row={fecha:sel,hora:pick,nombre:F.n.trim(),direccion:F.a.trim(),observacion:F.o.trim()||null};
+  const r=await sb.from("solicitudes").insert(row);
+  busy=false;
+  if(r.error){msg="No se pudo enviar. Intenta otra vez.";render();return}
+  sent={fecha:sel,hora:pick,nombre:row.nombre};pick=null;F.n=F.a=F.o="";render();
+}
+async function setState(id,s){
+  const r=reqs.find(x=>String(x.id)===id);if(!r)return;
+  msg="";let e;
+  if(s==="del"){if(!confirm("¿Eliminar la solicitud de "+r.nombre+"?"))return;e=(await sb.from("solicitudes").delete().eq("id",r.id)).error}
+  else{
+    e=(await sb.from("solicitudes").update({estado:s}).eq("id",r.id)).error;
+    if(!e&&s==="aceptada")await sb.from("disponibilidad").delete().eq("fecha",r.fecha).eq("hora",r.hora);
+  }
+  if(e)msg="No se pudo guardar. Intenta otra vez.";
+  await load();render();
+}
+
+$("#app").addEventListener("input",e=>{const k={cn:"n",ca:"a",co:"o"}[e.target.id];if(k)F[k]=e.target.value});
+$("#app").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.d){sel=d.d;pick=null;sent=null;msg=""}
+  else if(d.p){pick=Number(d.p);sent=null;msg=""}
+  else if(d.h){toggle(Number(d.h));return}
+  else if(d.v){view=d.v;msg="";if(view==="reqs"){await loadReqs()}}
+  else if(d.s){setState(d.id,d.s);return}
+  else if(d.a==="all"){setDay(true);return}
+  else if(d.a==="none"){setDay(false);return}
+  else if(d.a==="send"){send();return}
+  else if(d.a==="ref"){await load()}
+  else if(d.a==="out"){await sb.auth.signOut();owner=false;view="agenda";reqs=[]}
+  else if(d.a==="in"){
+    busy=true;msg="";render();
+    const r=await sb.auth.signInWithPassword({email:$("#le").value.trim(),password:$("#lp").value});
+    busy=false;
+    if(r.error){msg="Correo o contraseña incorrectos.";view="login"}
+    else{owner=true;view="agenda";await load()}
+  }
+  else if(d.a==="savecfg"){
+    busy=true;render();
+    const r=await sb.from("config").update({hora_inicio:Number($("#ci").value),hora_fin:Math.max(Number($("#cf").value),Number($("#ci").value)+1),whatsapp:$("#cw").value.trim()}).eq("id",1);
+    busy=false;msg=r.error?"No se pudo guardar. Intenta otra vez.":"Ajustes guardados ✓";await load();
+  }
+  render();
+});
+
+(async()=>{
+  const s=await sb.auth.getSession();owner=!!(s.data&&s.data.session);
+  await load();render();
+})();
+</script>
+</body>
+</html>
